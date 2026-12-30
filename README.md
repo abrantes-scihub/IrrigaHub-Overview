@@ -1,44 +1,52 @@
 # IrrigaHub
 
-**How might a field’s water supply change over the next seven days?**
+**Where should I check the crop, and how much water would it take to irrigate the field?**
 
-IrrigaHub brings satellite imagery, weather forecasts and a soil water model together so growers and researchers can explore that question for a field they select. The prototype supports English and Brazilian Portuguese.
+IrrigaHub helps growers explore both questions before starting the pump. It combines satellite images, a seven-day weather forecast and a model of the water available to roots. Growers can compare irrigation plans and ask Lia-Agro to explain the results in English or Brazilian Portuguese.
 
-[Field map](#map-the-field) · [Irrigation scenarios](#compare-irrigation-scenarios) · [Field analysis](#inspect-changes-in-the-crop) · [Lia-Agro](#ask-lia-agro)
+Follow one **2.93-hectare field in Petrolina, Brazil**, through four screens. This archived demonstration uses real weather and satellite data with an illustrative field boundary and crop settings. The irrigation figures are simulations.
 
-![A field in Petrolina with a movable divider between satellite imagery and a vegetation map. The outline covers 2.93 hectares.](screenshots/field-map.png)
+[1. Map the field](#1-map-the-field) · [2. Compare plans](#2-compare-irrigation-plans) · [3. Check the evidence](#3-check-the-evidence) · [4. Ask Lia-Agro](#4-ask-lia-agro)
 
-*Petrolina, Pernambuco, Brazil · Archived demonstration · IrrigaHub v1.4.2*
+## 1. Map the field
 
-## Map the field
+Find a location, then draw the field boundary or import an existing one. Slide the divider to compare a satellite image of the farm with a map of crop greenness. IrrigaHub uses the outline to calculate the area and identify which satellite observations fall inside it.
 
-Start with a place name, coordinates or a device location shared with permission. Draw a boundary over satellite imagery or import an existing outline. The comparison above shows 2 m CBERS-4A imagery on the left and a 10 m Sentinel-2 vegetation index (NDVI) on the right. The two images were acquired on different dates.
+![Field Map showing a 2.93-hectare outline over CBERS-4A imagery on the left and Sentinel-2 crop greenness on the right.](screenshots/field-map.png)
 
-In this example, the red cells near the eastern edge give a grower somewhere to inspect. A low vegetation index alone cannot tell us whether the crop needs water.
+**Where would you look first?** The red patches along the eastern edge have lower greenness values (NDVI). They give the grower a place to start a field visit. Several things could explain the pattern, including shade, harvest or water stress.
 
-## Compare irrigation scenarios
+## 2. Compare irrigation plans
 
-Choose a crop, soil and irrigation system. IrrigaHub uses recent weather and a seven-day forecast to simulate available soil water with and without irrigation. The dashboard translates a simulated depth into water volume and system running time.
+Select **Use field** and enter the crop, soil and irrigation system settings. For this example, the grower selects lettuce on loam. The dashboard uses recent weather and the forecast to project how much water would remain available to the crop over the next week.
 
-![The irrigation dashboard compares soil water with and without irrigation and shows estimated water demand, rainfall and system capacity.](screenshots/dashboard.png)
+![Seven-day chart comparing available soil water with irrigation in purple and without irrigation in green. The first simulated application is 18 mm.](screenshots/dashboard.png)
 
-## Inspect changes in the crop
+**Can the system keep up?** The green line stays below the orange threshold all week without irrigation. The purple line shows the proposed schedule taking several days to reach it. For this field, the first simulated application of **18 mm** translates to **527 m³ of water and 2 hours 15 minutes of running time**. A grower can compare those figures with the water and pumping time available.
 
-The field analysis view pairs two kinds of evidence. The chart shows a range of possible root-zone water levels from 128 simulations. The map shows a satellite index sensitive to canopy moisture (NDMI). A field observation can help check the model when the two tell different stories.
+## 3. Check the evidence
 
-![Field analysis with a root-zone water estimate and uncertainty band beside a dated Sentinel-2 canopy moisture map.](screenshots/field-analysis.png)
+Open **Field analysis** to see how uncertain the soil water estimate is and whether the same parts of the field keep standing out in satellite images.
 
-## Ask Lia-Agro
+![A chart of 128 root-zone water simulations beside a Sentinel-2 canopy moisture map with a recurring low-value area along the eastern edge.](screenshots/field-analysis.png)
 
-Lia-Agro answers questions in English or Brazilian Portuguese. Here it compares two satellite observations, identifies areas worth inspecting and explains what the water model projects. The prototype also supports local testing of a WhatsApp conversation.
+**Does the whole field tell the same story?** The chart on the left estimates water around the roots. Its shaded band shows the middle 80% of 128 simulations. The map on the right shows an index sensitive to moisture in the crop canopy (NDMI).
 
-![Lia-Agro explains recent satellite changes in the Petrolina example and suggests what to check in the field.](screenshots/lia-agro.png)
+The median change in that index was positive across the field, yet **all 17 cells flagged for low values had also been flagged previously**. A grower could compare a soil reading at the eastern edge with one in the interior to investigate that difference.
 
-## About this demonstration
+## 4. Ask Lia-Agro
 
-These screenshots use archived weather and satellite observations with an illustrative boundary and crop settings. The irrigation amounts are simulations. The prototype has not been validated for operational irrigation decisions.
+Choose **Satellite changes** to ask what changed between observations. Lia-Agro brings the crop greenness map from step 1 and the seven-day water forecast from step 2 into one conversation. The prototype also supports local testing of this workflow through a WhatsApp simulator.
 
-This public repository contains a visual overview. The application source and development history are private.
+![Lia-Agro explains the decline in crop greenness, counts repeatedly flagged cells and suggests checks before irrigation.](screenshots/lia-agro.png)
+
+**What would you check before starting the pump?** Lia-Agro reports that 22 of the 24 satellite cells flagged for low greenness were also flagged on the previous date. It suggests checking for harvest, shade or stress and verifying water near the roots. The satellite observations help direct the visit. The water model supplies the simulated irrigation amount.
+
+## From a field visit to a better estimate
+
+A grower can bring a root-zone water reading back into IrrigaHub to update the estimate. Over a season, growers and researchers could compare forecasts with later field measurements to learn when the model is reliable and where it needs adjustment.
+
+IrrigaHub v1.4.2 is a research prototype. Field validation is still needed before using it for operational irrigation decisions. The application source and development history are private.
 
 ### Data credits
 
